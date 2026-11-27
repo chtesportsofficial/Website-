@@ -83,7 +83,7 @@
 
 <style>
 .uid-search-card{background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:18px;margin-top:2px;box-shadow:0 10px 28px rgba(0,0,0,.16)}
-.search-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}.search-icon{width:44px;height:44px;border-radius:13px;background:rgba(33,230,193,.10);border:1px solid rgba(33,230,193,.20);display:flex;align-items:center;justify-content:center;color:#21e6c1}.search-icon svg{width:21px;height:21px}.search-title{font-size:17px;font-weight:750}.search-sub{font-size:12px;color:var(--text-secondary);margin-top:3px}.field-label{display:block;font-size:12px;font-weight:650;color:var(--text-secondary);margin-bottom:7px}.uid-row{display:flex;gap:9px}.uid-row input{flex:1;min-width:0;height:48px;background:#0e111a;color:var(--text-primary);border:1px solid var(--card-border);border-radius:12px;padding:0 13px;font-size:14px;outline:none}.uid-row input:focus{border-color:#21e6c1;box-shadow:0 0 0 3px rgba(33,230,193,.08)}.uid-row button{height:48px;border:0;border-radius:12px;padding:0 16px;background:#21e6c1;color:#06110f;font-weight:750;font-size:13px}.uid-row button:disabled{opacity:.6}.region-note{font-size:11px;color:var(--text-secondary);margin-top:9px}.search-status{margin-top:14px;padding:11px 12px;border-radius:11px;font-size:12px;line-height:1.5;background:#101521;color:var(--text-secondary)}.search-status.ok{border:1px solid rgba(33,230,193,.22);color:#9df5df}.search-status.error{border:1px solid rgba(255,90,46,.25);color:#ffad91}.profile-card{margin-top:12px;padding:12px;border:1px solid rgba(33,230,193,.22);border-radius:12px;background:#10151f;display:flex;align-items:center;justify-content:space-between;gap:12px}.verified{color:#21e6c1;font-size:10px;font-weight:750;margin-bottom:4px}.profile-name{font-size:15px;font-weight:800;word-break:break-word}.level-box{flex:0 0 auto;min-width:66px;text-align:center;background:#0b0f18;border:1px solid var(--card-border);border-radius:10px;padding:9px 10px}.level-label{font-size:9px;color:var(--text-secondary);margin-bottom:3px}.level-value{font-size:15px;font-weight:800}
+.search-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.search-icon{width:44px;height:44px;border-radius:13px;background:rgba(33,230,193,.10);border:1px solid rgba(33,230,193,.20);display:flex;align-items:center;justify-content:center;color:#21e6c1}.search-icon svg{width:21px;height:21px}.search-title{font-size:17px;font-weight:750}.search-sub{display:none}.field-label{display:block;font-size:12px;font-weight:650;color:var(--text-secondary);margin-bottom:7px}.uid-row{display:flex;gap:9px}.uid-row input{flex:1;min-width:0;height:44px;background:#0e111a;color:var(--text-primary);border:1px solid var(--card-border);border-radius:12px;padding:0 13px;font-size:14px;outline:none}.uid-row input:focus{border-color:#21e6c1;box-shadow:0 0 0 3px rgba(33,230,193,.08)}.uid-row button{height:44px;border:0;border-radius:12px;padding:0 16px;background:#21e6c1;color:#06110f;font-weight:750;font-size:13px}.uid-row button:disabled{opacity:.6}.region-note{display:none}.search-status{margin-top:10px;padding:9px 10px;border-radius:11px;font-size:12px;line-height:1.5;background:#101521;color:var(--text-secondary)}.search-status.ok{border:1px solid rgba(33,230,193,.22);color:#9df5df}.search-status.error{border:1px solid rgba(255,90,46,.25);color:#ffad91}.profile-card{margin-top:10px;padding:11px 12px;border:1px solid rgba(33,230,193,.20);border-radius:11px;background:rgba(33,230,193,.07);display:flex;align-items:center;gap:10px}.profile-check{width:22px;height:22px;flex:0 0 22px;border-radius:50%;background:rgba(33,230,193,.12);display:flex;align-items:center;justify-content:center;color:#21e6c1;font-size:12px}.profile-info{min-width:0}.profile-name{font-size:14px;font-weight:750;line-height:1.25;word-break:break-word}.profile-meta{font-size:11px;color:#9df5df;margin-top:3px;font-weight:600}
 </style>
 
 </head>
@@ -106,16 +106,15 @@
       </div>
       <div>
         <div class="search-title">Search Free Fire ID</div>
-        <div class="search-sub">UID দিয়ে account information verify করুন</div>
+        
       </div>
     </div>
 
     <label class="field-label" for="ffUid">Free Fire UID</label>
     <div class="uid-row">
-      <input id="ffUid" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="যেমন: 890698630" />
+      <input id="ffUid" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="" />
       <button id="verifyBtn" type="button" onclick="searchFF()">Verify</button>
     </div>
-    <div class="region-note">🌐 Region automatically detected • BD supported</div>
 
     <div id="searchStatus" class="search-status" hidden></div>
     <div id="ffResult" hidden></div>
@@ -139,13 +138,14 @@ async function searchFF(){
     const a=data.AccountInfo||data.basicInfo||data.BasicInfo||{};
     const name=val(a,'AccountName','nickname','Nickname');
     const level=val(a,'AccountLevel','level','Level');
+    const region=val(a,'AccountRegion','region','Region');
     status.hidden=true;
     result.innerHTML=`<div class="profile-card">
-      <div>
-        <div class="verified">✓ VERIFIED</div>
+      <div class="profile-check">✓</div>
+      <div class="profile-info">
         <div class="profile-name">${escFF(name)}</div>
+        <div class="profile-meta">Lv. ${escFF(level)} · ${escFF(region)}</div>
       </div>
-      <div class="level-box"><div class="level-label">LEVEL</div><div class="level-value">${escFF(level)}</div></div>
     </div>`;
     result.hidden=false;
   }catch(e){status.textContent='Could not verify this UID right now. '+(e.message||'Please try again.');status.classList.add('error');}
