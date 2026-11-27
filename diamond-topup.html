@@ -80,34 +80,246 @@
   --text-secondary: var(--g-muted);
 }
 </style>
+<style>
+  :root{ --border: var(--card-border); --accent:#ff7a1a; --brand:#3b82f6; }
+  .topbar{ position:relative; }
+  .topbar h1{ flex:1; }
+  .gear-btn{ display:none; width:44px; height:44px; border-radius:12px; background:var(--card); border:1px solid var(--card-border); color:var(--text-primary); align-items:center; justify-content:center; cursor:pointer; }
+  .gear-btn.show{ display:flex; }
+  .gear-btn svg{ width:20px; height:20px; }
+  .grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .pcard{ background:var(--card); border:1px solid var(--card-border); border-radius:14px; overflow:hidden; cursor:pointer; transition:transform .15s ease; }
+  .pcard:active{ transform:scale(.96); }
+  .pcard .img{ width:100%; aspect-ratio:1/1; background:#0e1224 center/cover no-repeat; }
+  .pcard .nm{ padding:8px 6px; font-size:11.5px; font-weight:600; text-align:center; line-height:1.3; min-height:40px; display:flex; align-items:center; justify-content:center; }
+  .sec{ background:var(--card); border:1px solid var(--card-border); border-radius:14px; margin-bottom:14px; overflow:hidden; }
+  .sec-h{ display:flex; align-items:center; gap:10px; padding:13px 14px; font-weight:700; font-size:15px; border-bottom:1px solid var(--card-border); }
+  .sec-h i{ font-style:normal; width:24px; height:24px; border-radius:50%; background:var(--brand); color:#fff; display:flex; align-items:center; justify-content:center; font-size:12px; }
+  .sec-b{ padding:12px; }
+  .pk-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .pk{ border:1px solid var(--card-border); border-radius:10px; padding:10px; display:flex; align-items:center; gap:8px; font-size:12.5px; cursor:pointer; }
+  .pk .dot{ width:14px; height:14px; border-radius:50%; border:2px solid var(--text-secondary); flex:none; }
+  .pk .lb{ flex:1; font-weight:600; }
+  .pk .pr{ color:var(--accent); font-weight:700; white-space:nowrap; }
+  .pk.sel{ border-color:var(--brand); background:rgba(59,130,246,.1); }
+  .pk.sel .dot{ background:var(--brand); border-color:var(--brand); }
+  .inp{ width:100%; padding:12px; border-radius:10px; border:1px solid var(--card-border); background:transparent; color:var(--text-primary); font:inherit; font-size:14px; }
+  .lbl{ font-size:13px; margin-bottom:8px; color:var(--text-secondary); }
+  .pay-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .pay{ border:1px solid var(--card-border); border-radius:10px; padding:16px 8px; text-align:center; font-size:13px; font-weight:600; cursor:pointer; }
+  .pay.sel{ border-color:var(--brand); background:rgba(59,130,246,.1); }
+  .total{ font-size:13px; color:var(--text-secondary); margin:12px 0; }
+  .total b{ color:var(--text-primary); }
+  .btn{ width:100%; padding:14px; border:0; border-radius:12px; background:var(--brand); color:#fff; font:inherit; font-weight:700; font-size:14.5px; cursor:pointer; }
+  .btn.sm{ width:auto; padding:8px 12px; font-size:12px; border-radius:9px; }
+  .btn.ghost{ background:transparent; border:1px solid var(--card-border); color:var(--text-primary); }
+  .btn.red{ background:#e5484d; }
+  .empty-sub.c{ margin:0 auto; padding:24px 0; }
+  /* settings sheet */
+  .ov{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:50; align-items:flex-end; justify-content:center; }
+  .ov.show{ display:flex; }
+  .sheet{ width:100%; max-width:380px; max-height:90vh; overflow:auto; background:var(--bg); border:1px solid var(--card-border); border-radius:18px 18px 0 0; padding:16px; }
+  .sheet h2{ font-size:16px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; }
+  .ecard{ border:1px solid var(--card-border); border-radius:12px; padding:10px; margin-bottom:10px; background:var(--card); }
+  .erow{ display:flex; gap:8px; align-items:center; margin-bottom:8px; }
+  .thumb{ width:54px; height:54px; border-radius:10px; background:#0e1224 center/cover no-repeat; flex:none; }
+  .erow .inp{ padding:8px; font-size:12.5px; }
+  .prow{ display:flex; gap:6px; margin-bottom:6px; }
+  .prow .inp{ padding:8px; font-size:12px; }
+  .prow .inp.pp{ width:80px; flex:none; }
+  .x{ background:transparent; border:0; color:#e5484d; font-size:18px; cursor:pointer; padding:0 6px; }
+  .toast{ position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#222; color:#fff; padding:10px 16px; border-radius:10px; font-size:13px; z-index:99; display:none; }
+  .uid-row{ display:flex; gap:8px; }
+  .uid-row .inp{ flex:1; min-width:0; }
+  .vbtn{ border:0; border-radius:10px; padding:0 16px; background:#21e6c1; color:#06110f; font-weight:700; font-size:13px; cursor:pointer; }
+  .vbtn:disabled{ opacity:.6; }
+  .v-status{ margin-top:10px; padding:9px 10px; border-radius:11px; font-size:12px; line-height:1.5; background:rgba(255,255,255,.04); color:var(--text-secondary); }
+  .v-status.error{ border:1px solid rgba(255,90,46,.25); color:#ffad91; }
+  .profile-card{ margin-top:10px; padding:9px 10px; border:1px solid rgba(33,230,193,.20); border-radius:10px; background:rgba(33,230,193,.07); display:flex; align-items:center; gap:8px; }
+  .profile-check{ width:20px; height:20px; flex:0 0 20px; border-radius:50%; background:rgba(33,230,193,.12); display:flex; align-items:center; justify-content:center; color:#21e6c1; font-size:11px; }
+  .profile-name{ font-size:13px; font-weight:750; line-height:1.2; word-break:break-word; }
+  .profile-meta{ font-size:10px; color:#9df5df; margin-top:2px; font-weight:600; }
+  .file{ font-size:11px; color:var(--text-secondary); }
+</style>
 </head>
 <body>
-
 <div class="screen">
   <div class="topbar">
-    <button class="back-btn" type="button" onclick="history.back()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M19 12H5M12 19l-7-7 7-7"/>
-      </svg>
+    <button class="back-btn" type="button" id="backBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     </button>
-    <h1>Diamond Top Up</h1>
+    <h1 id="title">Diamond Top Up</h1>
+    <button class="gear-btn" id="gearBtn" type="button" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
   </div>
 
-  <div class="empty-wrap">
-    <div class="empty-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 3v18"/></svg>
-    </div>
-    <div class="empty-title">শীঘ্রই আসছে</div>
-    <div class="empty-sub">ডায়মন্ড টপ-আপ সার্ভিসটি শীঘ্রই চালু হবে। কাজ চলছে, একটু ধৈর্য ধরুন 🙏</div>
-  </div>
-
+  <div id="view"></div>
 </div>
 
-<script>
-  window.addEventListener('pageshow', function(event){
-    if (event.persisted) { location.reload(); }
-  });
-</script>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
 
+<script>
+(function(){
+  var KEY = 'diamond_topup_config';
+  var DEF_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#0e1224"/><g fill="none" stroke="#4aa3ff" stroke-width="5" stroke-linejoin="round"><path d="M60 60h80l26 38-66 78-66-78z"/><path d="M34 98h132M100 60v116"/></g></svg>');
+  var W = [['Weekly',158],['2X Weekly',316],['3X Weekly',474],['5X Weekly',790]];
+  var M = [['Monthly',790],['2X Monthly',1580],['1Weekly + 1Monthly',948],['4Weekly + 1Monthly',1422]];
+  function pk(a){ return a.map(function(x){return {label:x[0],price:x[1]};}); }
+  var DEFAULTS = { products: [
+    {id:'ff-uid', name:'FF Uid TopUp (BD)', banner:'', packages: pk([['Weekly',158],['Monthly',790],['25 Diamond',23],['50 Diamond',39],['115 Diamond',79],['240 Diamond',158],['355 Diamond',237],['505 Diamond',338],['610 Diamond',400],['850 Diamond',558],['1090 Diamond',716],['1240 Diamond',800],['2530 Diamond',1600],['5060 Diamond',3200],['7590 Diamond',4800],['10120 Diamond',6400]])},
+    {id:'weekly', name:'Weekly', banner:'', packages: pk(W)},
+    {id:'weekly-lite', name:'Weekly Lite (BD Server)', banner:'', packages: []},
+    {id:'monthly', name:'Monthly', banner:'', packages: pk(M)},
+    {id:'level-up', name:'New Level Up Pass', banner:'', packages: []}
+  ]};
+
+  var cfg = JSON.parse(JSON.stringify(DEFAULTS));
+  var cur = null, selPk = null, selPay = 'wallet', ver = null;
+  var FF_API = 'https://myfficbwcbgbxbdqjexv.supabase.co/functions/v1/freefire-player?uid=';
+  function pick(o){ for(var i=1;i<arguments.length;i++){ var v=o&&o[arguments[i]]; if(v!==undefined&&v!==null&&v!=='') return v; } return '—'; }
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); };
+  function toast(t){ var e=$('toast'); e.textContent=t; e.style.display='block'; setTimeout(function(){e.style.display='none';},2200); }
+
+  /* ---------- Owner check (আপনার সাইটের লগইন সিস্টেম অনুযায়ী এখানে বদলান) ---------- */
+  function isOwner(){
+    try{
+      var u = window.currentUser || window.CURRENT_USER || JSON.parse(localStorage.getItem('user')||localStorage.getItem('currentUser')||'null');
+      if(!u) return false;
+      var r = String(u.role || u.user_role || u.type || '').toLowerCase();
+      return r === 'owner';
+    }catch(e){ return false; }
+  }
+
+  /* ---------- Storage (Supabase থাকলে সেখানে, না থাকলে localStorage) ---------- */
+  function sbc(){ return window.supabaseClient || window.sb || (window.supabase && window.supabase.from ? window.supabase : null); }
+  async function load(){
+    try{ var c=sbc(); if(c){ var r=await c.from('site_settings').select('value').eq('key',KEY).maybeSingle(); if(r && r.data && r.data.value) return r.data.value; } }catch(e){}
+    try{ var l=JSON.parse(localStorage.getItem(KEY)||'null'); if(l) return l; }catch(e){}
+    return null;
+  }
+  async function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(cfg)); }catch(e){}
+    try{ var c=sbc(); if(c){ var r=await c.from('site_settings').upsert({key:KEY,value:cfg},{onConflict:'key'}); if(r.error) throw r.error; return true; } }catch(e){ toast('Supabase-এ সেভ হয়নি'); return false; }
+    return true;
+  }
+
+  /* ---------- Views ---------- */
+  function renderList(){
+    cur=null; $('title').textContent='Diamond Top Up';
+    var h='<div class="grid">';
+    cfg.products.forEach(function(p,i){
+      h+='<div class="pcard" data-i="'+i+'"><div class="img" style="background-image:url(\''+esc(p.banner||DEF_IMG).replace(/'/g,'%27')+'\')"></div><div class="nm">'+esc(p.name)+'</div></div>';
+    });
+    $('view').innerHTML = h+'</div>';
+    document.querySelectorAll('.pcard').forEach(function(el){ el.onclick=function(){ openProduct(+el.dataset.i); }; });
+  }
+  function openProduct(i){
+    cur=i; selPk=null; selPay='wallet'; ver=null;
+    var p=cfg.products[i]; $('title').textContent=p.name; renderProduct();
+  }
+  function renderProduct(){
+    var p=cfg.products[cur], h='';
+    h+='<div class="sec"><div class="sec-h"><i>1</i>Select Recharge</div><div class="sec-b">';
+    if(!p.packages.length) h+='<div class="empty-sub c">এই আইটেমের প্যাকেজ শীঘ্রই যোগ হবে।</div>';
+    else { h+='<div class="pk-grid">'; p.packages.forEach(function(k,j){ h+='<div class="pk'+(selPk===j?' sel':'')+'" data-j="'+j+'"><span class="dot"></span><span class="lb">'+esc(k.label)+'</span><span class="pr">'+esc(k.price)+' TK</span></div>'; }); h+='</div>'; }
+    h+='</div></div>';
+    h+='<div class="sec"><div class="sec-h"><i>2</i>Account Info</div><div class="sec-b"><div class="lbl">এখানে গেমের আইডি কোড দিন</div><div class="uid-row"><input class="inp" id="uid" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="এখানে গেমের আইডি কোড দিন"><button class="vbtn" id="vbtn" type="button">Verify</button></div><div class="v-status" id="vstat" hidden></div><div id="vres"></div></div></div>';
+    h+='<div class="sec"><div class="sec-h"><i>3</i>Select one option</div><div class="sec-b"><div class="pay-grid"><div class="pay'+(selPay==='wallet'?' sel':'')+'" data-p="wallet">Wallet Pay</div><div class="pay'+(selPay==='instant'?' sel':'')+'" data-p="instant">Instant Pay<br><span class="file">bKash / Nagad / Rocket</span></div></div>';
+    var price = selPk!==null ? p.packages[selPk].price : 0;
+    h+='<div class="total">প্রোডাক্ট কিনতে আপনার প্রয়োজন <b>'+esc(price)+'</b> টাকা।</div><button class="btn" id="buy">অর্ডার করুন</button></div></div>';
+    var keep = $('uid') ? $('uid').value : '';
+    $('view').innerHTML=h; $('uid').value=keep;
+    document.querySelectorAll('.pk').forEach(function(el){ el.onclick=function(){ selPk=+el.dataset.j; renderProduct(); }; });
+    document.querySelectorAll('.pay').forEach(function(el){ el.onclick=function(){ selPay=el.dataset.p; renderProduct(); }; });
+    $('buy').onclick=order;
+    $('vbtn').onclick=verify;
+    $('uid').onkeydown=function(e){ if(e.key==='Enter') verify(); };
+    $('uid').oninput=function(){ if(ver && ver.uid!==$('uid').value.trim()){ ver=null; $('vres').innerHTML=''; } };
+    if(ver && ver.uid===keep) showProfile();
+  }
+  function showProfile(){
+    $('vstat').hidden=true;
+    $('vres').innerHTML='<div class="profile-card"><div class="profile-check">✓</div><div><div class="profile-name">'+esc(ver.name)+'</div><div class="profile-meta">Lv. '+esc(ver.level)+' · '+esc(ver.region)+'</div></div></div>';
+  }
+  async function verify(){
+    var uid=$('uid').value.trim(), btn=$('vbtn'), st=$('vstat');
+    ver=null; $('vres').innerHTML=''; st.hidden=false; st.className='v-status';
+    if(!/^\d{5,15}$/.test(uid)){ st.textContent='সঠিক Free Fire UID দিন (৫–১৫ ডিজিট)।'; st.classList.add('error'); return; }
+    btn.disabled=true; btn.textContent='Checking…'; st.textContent='Free Fire অ্যাকাউন্ট চেক করা হচ্ছে…';
+    try{
+      var r=await fetch(FF_API+encodeURIComponent(uid),{headers:{'Accept':'application/json'}});
+      var d=await r.json().catch(function(){return {};});
+      if(!r.ok || d.error) throw new Error(d.error||'অ্যাকাউন্ট ভেরিফাই করা যায়নি।');
+      var a=d.AccountInfo||d.basicInfo||d.BasicInfo||{};
+      ver={uid:uid, name:pick(a,'AccountName','nickname','Nickname'), level:pick(a,'AccountLevel','level','Level'), region:pick(a,'AccountRegion','region','Region')};
+      if($('uid') && $('uid').value.trim()===uid) showProfile();
+    }catch(e){ st.textContent='এই UID এখন ভেরিফাই করা যাচ্ছে না। '+(e.message||''); st.classList.add('error'); }
+    finally{ btn.disabled=false; btn.textContent='Verify'; }
+  }
+  async function order(){
+    var uid=$('uid').value.trim(), p=cfg.products[cur];
+    if(selPk===null) return toast('একটি প্যাকেজ সিলেক্ট করুন');
+    if(!uid) return toast('গেমের আইডি কোড দিন');
+    if(!ver || ver.uid!==uid) return toast('আগে UID Verify করুন');
+    var row={ign:ver.name, product:p.name, package:p.packages[selPk].label, price:p.packages[selPk].price, uid:uid, method:selPay};
+    try{ var c=sbc(); if(c){ var r=await c.from('topup_orders').insert(row); if(r.error) throw r.error; toast('অর্ডার সম্পন্ন হয়েছে'); return; } }catch(e){ return toast('অর্ডার ব্যর্থ হয়েছে'); }
+    toast('অর্ডার সিস্টেম এখনও সংযুক্ত হয়নি');
+  }
+
+  /* ---------- Owner settings ---------- */
+  function openSettings(){
+    if(!isOwner()) return;
+    var h='<h2>Settings <button class="x" id="closeS">✕</button></h2>';
+    cfg.products.forEach(function(p,i){
+      h+='<div class="ecard" data-i="'+i+'"><div class="erow"><div class="thumb" style="background-image:url(\''+esc(p.banner||DEF_IMG).replace(/'/g,'%27')+'\')"></div><div style="flex:1"><input class="inp nm-in" value="'+esc(p.name)+'" placeholder="নাম"><div class="file" style="margin-top:6px">ব্যানার (1:1): <input type="file" accept="image/*" class="bn-in"> <a href="#" class="bn-rm" style="color:#e5484d">মুছুন</a></div></div></div>';
+      p.packages.forEach(function(k,j){ h+='<div class="prow"><input class="inp pl" data-j="'+j+'" value="'+esc(k.label)+'"><input class="inp pp" data-j="'+j+'" inputmode="numeric" value="'+esc(k.price)+'"><button class="x pd" data-j="'+j+'">✕</button></div>'; });
+      h+='<button class="btn sm ghost pa">+ প্যাকেজ</button></div>';
+    });
+    h+='<button class="btn" id="saveS">সেভ করুন</button>';
+    $('sheet').innerHTML=h; $('ov').classList.add('show');
+    $('closeS').onclick=closeSettings;
+    $('saveS').onclick=async function(){ collect(); if(await save()){ toast('সেভ হয়েছে'); closeSettings(); cur===null?renderList():renderProduct(); } };
+    document.querySelectorAll('.ecard').forEach(function(ec){
+      var i=+ec.dataset.i;
+      ec.querySelector('.bn-in').onchange=function(e){ shrink(e.target.files[0],function(d){ collect(); cfg.products[i].banner=d; openSettings(); }); };
+      ec.querySelector('.bn-rm').onclick=function(e){ e.preventDefault(); collect(); cfg.products[i].banner=''; openSettings(); };
+      ec.querySelector('.pa').onclick=function(){ collect(); cfg.products[i].packages.push({label:'',price:0}); openSettings(); };
+      ec.querySelectorAll('.pd').forEach(function(b){ b.onclick=function(){ collect(); cfg.products[i].packages.splice(+b.dataset.j,1); openSettings(); }; });
+    });
+  }
+  function collect(){
+    document.querySelectorAll('.ecard').forEach(function(ec){
+      var p=cfg.products[+ec.dataset.i];
+      p.name=ec.querySelector('.nm-in').value.trim()||p.name;
+      var ls=ec.querySelectorAll('.pl'), ps=ec.querySelectorAll('.pp');
+      p.packages=Array.prototype.map.call(ls,function(l,j){ return {label:l.value.trim(), price:Number(ps[j].value)||0}; });
+    });
+  }
+  function closeSettings(){ $('ov').classList.remove('show'); }
+  function shrink(file,cb){
+    if(!file) return;
+    var r=new FileReader();
+    r.onload=function(){ var im=new Image(); im.onload=function(){
+      var s=Math.min(im.width,im.height), c=document.createElement('canvas'); c.width=c.height=400;
+      c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,400,400);
+      cb(c.toDataURL('image/jpeg',0.8)); }; im.src=r.result; };
+    r.readAsDataURL(file);
+  }
+
+  $('backBtn').onclick=function(){ if(cur!==null) renderList(); else history.back(); };
+  $('gearBtn').onclick=openSettings;
+  $('ov').onclick=function(e){ if(e.target===$('ov')) closeSettings(); };
+
+  renderList();
+  load().then(function(v){ if(v && v.products){ cfg=v; cur===null?renderList():renderProduct(); } });
+  function checkOwner(){ $('gearBtn').classList.toggle('show', isOwner()); }
+  checkOwner(); setTimeout(checkOwner,800); setTimeout(checkOwner,2500);
+
+  window.addEventListener('pageshow', function(event){ if (event.persisted) { location.reload(); } });
+})();
+</script>
 </body>
 </html>
