@@ -185,24 +185,24 @@
 
   /* ---------- Owner check (আপনার সাইটের লগইন সিস্টেম অনুযায়ী এখানে বদলান) ---------- */
   function isOwner(){
-    try{
-      var u = window.currentUser || window.CURRENT_USER || JSON.parse(localStorage.getItem('user')||localStorage.getItem('currentUser')||'null');
-      if(!u) return false;
-      var r = String(u.role || u.user_role || u.type || '').toLowerCase();
-      return r === 'owner';
-    }catch(e){ return false; }
+    try{ var u=JSON.parse(localStorage.getItem('user_profile')||'{}'); return u.isAdmin===true; }catch(e){ return false; }
   }
 
   /* ---------- Storage (Supabase থাকলে সেখানে, না থাকলে localStorage) ---------- */
-  function sbc(){ return window.supabaseClient || window.sb || (window.supabase && window.supabase.from ? window.supabase : null); }
+  function sbc(){
+    return new Promise(function(res){
+      try{ if(window.CHTEO && window.CHTEO.getSupabaseClient){ window.CHTEO.getSupabaseClient(res); return; } }catch(e){}
+      res(null);
+    });
+  }
   async function load(){
-    try{ var c=sbc(); if(c){ var r=await c.from('site_settings').select('value').eq('key',KEY).maybeSingle(); if(r && r.data && r.data.value) return r.data.value; } }catch(e){}
+    try{ var c=await sbc(); if(c){ var r=await c.from('site_settings').select('value').eq('key',KEY).maybeSingle(); if(r && r.data && r.data.value) return r.data.value; } }catch(e){}
     try{ var l=JSON.parse(localStorage.getItem(KEY)||'null'); if(l) return l; }catch(e){}
     return null;
   }
   async function save(){
     try{ localStorage.setItem(KEY, JSON.stringify(cfg)); }catch(e){}
-    try{ var c=sbc(); if(c){ var r=await c.from('site_settings').upsert({key:KEY,value:cfg},{onConflict:'key'}); if(r.error) throw r.error; return true; } }catch(e){ toast('Supabase-এ সেভ হয়নি'); return false; }
+    try{ var c=await sbc(); if(c){ var r=await c.from('site_settings').upsert({key:KEY,value:cfg},{onConflict:'key'}); if(r.error) throw r.error; return true; } }catch(e){ toast('Supabase-এ সেভ হয়নি'); return false; }
     return true;
   }
 
@@ -265,7 +265,7 @@
     if(!uid) return toast('গেমের আইডি কোড দিন');
     if(!ver || ver.uid!==uid) return toast('আগে UID Verify করুন');
     var row={ign:ver.name, product:p.name, package:p.packages[selPk].label, price:p.packages[selPk].price, uid:uid, method:selPay};
-    try{ var c=sbc(); if(c){ var r=await c.from('topup_orders').insert(row); if(r.error) throw r.error; toast('অর্ডার সম্পন্ন হয়েছে'); return; } }catch(e){ return toast('অর্ডার ব্যর্থ হয়েছে'); }
+    try{ var c=await sbc(); if(c){ var r=await c.from('topup_orders').insert(row); if(r.error) throw r.error; toast('অর্ডার সম্পন্ন হয়েছে'); return; } }catch(e){ return toast('অর্ডার ব্যর্থ হয়েছে'); }
     toast('অর্ডার সিস্টেম এখনও সংযুক্ত হয়নি');
   }
 
@@ -316,7 +316,7 @@
   renderList();
   load().then(function(v){ if(v && v.products){ cfg=v; cur===null?renderList():renderProduct(); } });
   function checkOwner(){ $('gearBtn').classList.toggle('show', isOwner()); }
-  checkOwner(); setTimeout(checkOwner,800); setTimeout(checkOwner,2500);
+  checkOwner(); window.addEventListener('chteo:profile-synced',checkOwner); setTimeout(checkOwner,800); setTimeout(checkOwner,2500); setTimeout(checkOwner,5000);
 
   window.addEventListener('pageshow', function(event){ if (event.persisted) { location.reload(); } });
 })();
