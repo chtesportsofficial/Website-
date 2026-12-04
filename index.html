@@ -677,8 +677,8 @@ html.intro-lock,html.intro-lock body{overflow:hidden !important}
     <div class="coin">৳</div><div class="amt" id="topBalanceAmount">0</div>
   </div>
   <div class="auth-topbar-buttons" id="topAuthButtons" style="display:none">
-    <button type="button" class="auth-btn-login" onclick="location.href='chteo_auth.html'">Login</button>
-    <button type="button" class="auth-btn-register" onclick="location.href='chteo_auth.html'">Register</button>
+    <button type="button" class="auth-btn-login" onclick="location.href='/chteo_auth'">Login</button>
+    <button type="button" class="auth-btn-register" onclick="location.href='/chteo_auth'">Register</button>
   </div>
   <div class="icon-btn" id="menuBtn" style="cursor:pointer">☰</div>
 </div>
@@ -803,7 +803,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden !important}
     window.scrollTo(0, _lockedScrollY);
   }
 
-  function goToAuth(){ window.location.href = 'chteo_auth.html'; }
+  function goToAuth(){ window.location.href = '/chteo_auth'; }
 
   function init(){
     var everHadAccount = localStorage.getItem('chteo_ever_logged_in') === 'true';
@@ -959,7 +959,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden !important}
         return out;
       }
       const groups=(data||[]).map(s=>({s,ts:orderForSection(s.id,(s.tournaments||[]).filter(t=>t.status==='published'&&t.show_on_homepage===true))})).filter(x=>x.ts.length);
-      root.innerHTML=groups.map(x=>'<section class="dyn-section"><div class="dyn-head"><div class="dyn-title"><span class="bar"></span>'+esc(translateSectionName(x.s))+'</div></div><div class="dyn-scroll">'+x.ts.map((t,i)=>'<article class="dyn-card" data-tid="'+esc(t.id)+'" data-index="'+(i+1)+'">'+(t.banner_url?'<img class="dyn-banner" '+(i===0?'loading="eager" fetchpriority="high"':'loading="lazy"')+' decoding="async" src="'+esc(t.banner_url)+'" alt="">':'')+'<div class="dyn-body"><a class="dyn-cta" aria-label="Open tournament" href="tournament-details.html?id='+encodeURIComponent(t.id)+'"><span>VIEW DETAILS</span><span class="arrow">›</span></a></div></article>').join('')+'</div></section>').join('');
+      root.innerHTML=groups.map(x=>'<section class="dyn-section"><div class="dyn-head"><div class="dyn-title"><span class="bar"></span>'+esc(translateSectionName(x.s))+'</div></div><div class="dyn-scroll">'+x.ts.map((t,i)=>'<article class="dyn-card" data-tid="'+esc(t.id)+'" data-index="'+(i+1)+'">'+(t.banner_url?'<img class="dyn-banner" '+(i===0?'loading="eager" fetchpriority="high"':'loading="lazy"')+' decoding="async" src="'+esc(t.banner_url)+'" alt="">':'')+'<div class="dyn-body"><a class="dyn-cta" aria-label="Open tournament" href="/tournament-details?id='+encodeURIComponent(t.id)+'"><span>VIEW DETAILS</span><span class="arrow">›</span></a></div></article>').join('')+'</div></section>').join('');
     }
     load();
   }
@@ -988,15 +988,15 @@ html.intro-lock,html.intro-lock body{overflow:hidden !important}
   </div>
 
   <div class="feature-grid fg-home">
-    <a class="fg-card" href="find-players.html">
+    <a class="fg-card" href="/find-players">
       <span class="fg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0116 0v1"/></svg></span>
       <span class="fg-label" data-i18n="index.findPlayers">Find Players</span>
     </a>
-    <a class="fg-card" href="find-squad.html">
+    <a class="fg-card" href="/find-squad">
       <span class="fg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg></span>
       <span class="fg-label" data-i18n="index.findSquad">Find Squad</span>
     </a>
-    <a class="fg-card fg-giveaway" href="giveaway.html">
+    <a class="fg-card fg-giveaway" href="/giveaway">
       <span class="fg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 8h18M12 8c-1.5-3-5-4-5-1.5S9 8 12 8zm0 0c1.5-3 5-4 5-1.5S15 8 12 8z"/></svg></span>
       <span class="fg-label">গিভঅ্যাওয়ে রেজিস্ট্রেশন</span>
     </a>
@@ -1004,15 +1004,15 @@ html.intro-lock,html.intro-lock body{overflow:hidden !important}
       <span class="fg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4 3 5-6 5 6 4-3-2 11H5L3 8Z"/></svg></span>
       <span class="fg-label" data-i18n="index.vipButton">BE A VIP MEMBER</span>
     </a>
-    <a class="fg-card" href="id-buy-sell.html">
+    <a class="fg-card" href="/id-buy-sell">
       <span class="fg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span>
       <span class="fg-label" data-i18n="index.idBuySell">ID Buy/Sell Zone</span>
     </a>
-    <a class="fg-card" href="gadget-zone.html">
+    <a class="fg-card" href="/gadget-zone">
       <span class="fg-icon fg-emoji">🎧</span>
       <span class="fg-label" data-i18n="index.gadgetZone">GADGET ZONE</span>
     </a>
-    <a class="fg-card fg-wide" href="diamond-topup.html">
+    <a class="fg-card fg-wide" href="/diamond-topup">
       <span class="fg-icon fg-emoji">💎</span>
       <span class="fg-label" data-i18n="index.diamondTopUp">DIAMOND TOP UP</span>
     </a>
@@ -1257,7 +1257,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden !important}
   <div class="section-head"><div class="section-title"><span class="bar"></span><span data-i18n="index.topTeams"This Month's Top Teams</span></div></div>
   <div class="lb-card">
     <div class="lb-list" id="lbTopTeams"><div class="lb-row"><div class="lb-name" style="color:var(--text-dim)">লোডিং...</div></div></div>
-    <a class="lb-see" href="leaderboard.html" data-i18n="index.seeOther">See all teams</a>
+    <a class="lb-see" href="/leaderboard" data-i18n="index.seeOther">See all teams</a>
   </div>
 </div>
 </div><!-- /home-view -->
@@ -1368,13 +1368,13 @@ html.intro-lock,html.intro-lock body{overflow:hidden !important}
 
   <div class="footer-group">
     <div class="footer-links-grid">
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="terms.html">Terms &amp; Conditions</a>
-      <a href="refund-policy.html">Refund Policy</a>
-      <a href="cookie-policy.html">Cookie Policy</a>
-      <a href="tournament-rules.html">Tournament Rules</a>
-      <a href="about-us.html">About Us</a>
-      <a href="support.html">Contact / Support</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms &amp; Conditions</a>
+      <a href="/refund-policy">Refund Policy</a>
+      <a href="/cookie-policy">Cookie Policy</a>
+      <a href="/tournament-rules">Tournament Rules</a>
+      <a href="/about-us">About Us</a>
+      <a href="/support">Contact / Support</a>
     </div>
   </div>
 
@@ -1400,9 +1400,9 @@ html.intro-lock,html.intro-lock body{overflow:hidden !important}
 
 <div class="bottomnav">
   <div class="navitem active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 3 10.5V21h6.2v-6.4h5.6V21H21V10.5L12 3.2Z"/></svg><div class="lbl">Home</div></div>
-  <div class="navitem" onclick="window.location.href='tournaments.html'" style="cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M9 11h6M9 15h6"/></svg><div class="lbl" data-i18n="home.myTournaments">My Tournaments</div></div>
-  <div class="navitem support-item" onclick="window.location.href='support.html'" style="cursor:pointer"><div class="support-fab">🎧</div><div class="lbl">Support</div></div>
-  <div class="navitem" onclick="window.location.href='wallet.html'" style="cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8a2 2 0 0 1 2-2h11a1 1 0 0 1 1 1v2"/><path d="M4 8v9a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-7a2 2 0 0 0-2-2H6a2 2 0 0 1-2-2Z"/></svg><div class="lbl">Wallet</div></div>
+  <div class="navitem" onclick="window.location.href='/tournaments'" style="cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M9 11h6M9 15h6"/></svg><div class="lbl" data-i18n="home.myTournaments">My Tournaments</div></div>
+  <div class="navitem support-item" onclick="window.location.href='/support'" style="cursor:pointer"><div class="support-fab">🎧</div><div class="lbl">Support</div></div>
+  <div class="navitem" onclick="window.location.href='/wallet'" style="cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8a2 2 0 0 1 2-2h11a1 1 0 0 1 1 1v2"/><path d="M4 8v9a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-7a2 2 0 0 0-2-2H6a2 2 0 0 1-2-2Z"/></svg><div class="lbl">Wallet</div></div>
   <div class="navitem" onclick="goToProfile()" style="cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="9.6" r="3"/><path d="M6 18.2c1.1-2.5 3.2-3.8 6-3.8s4.9 1.3 6 3.8"/></svg><div class="lbl">Profile</div></div>
 </div>
 
@@ -1438,19 +1438,19 @@ html.intro-lock,html.intro-lock body{overflow:hidden !important}
   <div class="drawer-divider"></div>
 
   <nav class="drawer-menu">
-    <a class="drawer-item" href="announcements.html">
+    <a class="drawer-item" href="/announcements">
       <span class="item-icon icon-announcements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a2 2 0 0 0 2 2h1l2 5h2l-1.5-5H10l8 4V6l-8 4H6a2 2 0 0 0-2 2z"/><path d="M16 8v8"/></svg></span>
       <span class="item-label" data-i18n="drawer.announcements">Announcements</span>
       <svg class="item-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
     </a>
 
-    <a class="drawer-item" href="language-select.html">
+    <a class="drawer-item" href="/language-select">
       <span class="item-icon icon-language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
       <span class="item-label" data-i18n="drawer.language">Language</span>
       <svg class="item-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
     </a>
 
-    <a class="drawer-item" href="theme.html">
+    <a class="drawer-item" href="/theme">
       <span class="item-icon icon-theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></span>
       <span class="item-label" data-i18n="drawer.theme">Theme</span>
       <svg class="item-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
@@ -1462,20 +1462,20 @@ html.intro-lock,html.intro-lock body{overflow:hidden !important}
       <svg class="item-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
     </a>
 
-    <a class="drawer-item" href="whatsapp.html">
+    <a class="drawer-item" href="/whatsapp">
       <span class="item-icon icon-whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
       <span class="item-label">Join our WhatsApp</span>
       <svg class="item-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
     </a>
 
     <!-- Open to every user (personal tournaments will be managed here later) -->
-    <a class="drawer-item" href="manage-tournaments.html">
+    <a class="drawer-item" href="/manage-tournaments">
       <span class="item-icon icon-manage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 2 4"/><path d="M17 6h3a2 2 0 0 1-2 4"/></svg></span>
       <span class="item-label">Manage All Tour</span>
       <svg class="item-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
     </a>
 
-    <a class="drawer-item" id="paidTrackerLink" href="paid-tracker.html" style="display:none">
+    <a class="drawer-item" id="paidTrackerLink" href="/paid-tracker" style="display:none">
       <span class="item-icon icon-paid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 10v.01M18 15v.01"/></svg></span>
       <span class="item-label">PAID TRACKER</span>
       <svg class="item-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
@@ -1483,7 +1483,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden !important}
   </nav>
 
   <div class="drawer-download-wrap" id="downloadAppWrap">
-    <a class="drawer-item" href="leaderboard.html">
+    <a class="drawer-item" href="/leaderboard">
       <span class="item-icon icon-leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 2 4"/><path d="M17 6h3a2 2 0 0 1-2 4"/></svg></span>
       <span class="item-label" data-i18n="drawer.leaderboard">Leaderboard</span>
       <svg class="item-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
@@ -1500,7 +1500,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden !important}
 <script>
 function goToProfile(){
   var isLoggedIn = localStorage.getItem('chteo_logged_in') === 'true';
-  window.location.href = isLoggedIn ? 'profile.html' : 'chteo_auth.html';
+  window.location.href = isLoggedIn ? '/profile' : '/chteo_auth';
 }
 function vipModalHideUI(){
   document.getElementById("vipModal").classList.remove("show");
