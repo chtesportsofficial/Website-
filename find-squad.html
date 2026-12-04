@@ -265,7 +265,7 @@ function cardHtml(p,isMine){
   const av=safeUrl(p.live_avatar)||DEF;
   const uid=isPlayer&&p.ff_uid?`<button class="uid" type="button" data-copy="${esc(p.ff_uid)}">UID ${esc(p.ff_uid)}${CP}</button>`:'';
   const rts=roles.map(rtagHtml).join('');
-  const ulink=(!isMine&&isAdmin&&p.user_id)?'user-detail.html?uid='+encodeURIComponent(p.user_id):'';
+  const ulink=(!isMine&&isAdmin&&p.user_id)?'/user-detail?uid='+encodeURIComponent(p.user_id):'';
   const avImg=`<img class="c-av" src="${esc(av)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
   const head=(ulink?`<a class="c-ul" href="${esc(ulink)}">${avImg}</a>`:avImg)+`<div class="c-main"><div class="c-nm"><div class="c-name">${ulink?`<a class="c-nl" href="${esc(ulink)}">${esc(p.name)}</a>`:esc(p.name)}</div><div class="c-time">${ago(p.created_at)}</div></div>${uid?`<div class="rrow">${uid}</div>`:''}</div>`;
   let meta='';
@@ -640,7 +640,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 
 (async function init(){
   const r=await db.auth.getSession();session=r.data.session;
-  if(!session){$('app').innerHTML=`<div class="note">পোস্ট দেখতে ও দিতে লগইন করতে হবে।<br><br><a class="btn green" style="display:inline-block;text-decoration:none" href="chteo_auth.html">লগইন করো</a></div>`;return}
+  if(!session){$('app').innerHTML=`<div class="note">পোস্ট দেখতে ও দিতে লগইন করতে হবে।<br><br><a class="btn green" style="display:inline-block;text-decoration:none" href="/login">লগইন করো</a></div>`;return}
   await loadMine();
   load(true);
 })();

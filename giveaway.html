@@ -320,7 +320,7 @@
     }
     h+='<div class="fs-count"><i></i><span>আজ '+toBn(st.total_today||0)+' জন চেক-ইন করেছেন</span></div>';
     if(!st.logged_in){
-      h+='<a class="fs-btn" href="chteo_auth.html">লগইন করে চেক-ইন করুন</a>';
+      h+='<a class="fs-btn" href="/login">লগইন করে চেক-ইন করুন</a>';
     }else if(st.checked_in){
       h+='<button class="fs-btn done" disabled>✓ আজকের চেক-ইন সম্পন্ন</button>';
     }else{
@@ -772,7 +772,7 @@
     var t=findT(id); if(!t) return;
     if(dlClosed(t)){ toast('রেজিস্ট্রেশনের সময় শেষ হয়ে গেছে।'); renderGa(); return; }
     var sess=await sb.auth.getSession();
-    if(!sess.data||!sess.data.session){location.href='chteo_auth.html';return;}
+    if(!sess.data||!sess.data.session){location.href='/login';return;}
     var uid=sess.data.session.user.id;
     regT=t;
     var lp=localProfile();
@@ -842,7 +842,7 @@
         if(m.indexOf('already_registered')>-1) throw new Error('আপনি আগেই এই গিভঅ্যাওয়েতে রেজিস্ট্রেশন করেছেন।');
         if(m.indexOf('full')>-1) throw new Error('দুঃখিত, স্লট পূর্ণ হয়ে গেছে।');
         if(m.indexOf('not_open')>-1) throw new Error('এই গিভঅ্যাওয়ে এখন বন্ধ।');
-        if(m.indexOf('not_logged_in')>-1){location.href='chteo_auth.html';return;}
+        if(m.indexOf('not_logged_in')>-1){location.href='/login';return;}
         console.warn(r.error); throw new Error('রেজিস্ট্রেশন করা যায়নি, আবার চেষ্টা করুন।');
       }
       // keep this device's profile cache in step with what the user just typed
@@ -859,7 +859,7 @@
   }
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-reg],[data-adm]'); if(!b) return;
-    if(b.hasAttribute('data-reg')){ if(!gaLogged){location.href='chteo_auth.html';return;} openReg(b.getAttribute('data-reg')); }
+    if(b.hasAttribute('data-reg')){ if(!gaLogged){location.href='/login';return;} openReg(b.getAttribute('data-reg')); }
     else showRegs(b.getAttribute('data-adm'));
   });
   // Only shown to admins when the page has no giveaway tournaments: says why.
