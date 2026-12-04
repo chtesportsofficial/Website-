@@ -1370,7 +1370,7 @@ let _cf=null;
 function askConfirm(msg,title,yes,opt){
   return new Promise(res=>{
     opt=opt||{};
-    $('cfIcon').textContent=opt.icon||'🗑️'; const yb=$('cfYes'); yb.style.background=opt.color||'#e0243c'; yb.style.borderColor=opt.color||'#e0243c'; yb.style.color=opt.dark?'#052e1c':'#fff';
+    const _ic=(opt.icon!==undefined)?opt.icon:'🗑️'; $('cfIcon').textContent=_ic; $('cfIcon').style.display=_ic?'':'none'; const yb=$('cfYes'); yb.style.background=opt.color||'#e0243c'; yb.style.borderColor=opt.color||'#e0243c'; yb.style.color=opt.dark?'#052e1c':'#fff';
     $('cfTitle').textContent=title||'Are you sure?'; $('cfMsg').textContent=msg; $('cfYes').textContent=yes||'Delete';
     $('ovCf').classList.add('show'); _cf=res;
   });
@@ -1454,7 +1454,7 @@ $('shList').addEventListener('click',async e=>{
       if(v===d.dataset.val)return;
       if(v==='owner'){
         const row=shareRows.find(x=>x.user_id===d.dataset.rs), nm=(row&&row.full_name)||'this person';
-        if(!(await askConfirm('They will own this schedule and you will become an Editor.','Make '+nm+' the owner?','Make owner',{icon:'👑',color:'var(--green)',dark:true})))return;
+        if(!(await askConfirm('They will own this schedule and you will become an Editor.','Make '+nm+' the owner?','Make owner',{icon:'',color:'var(--green)',dark:true})))return;
         const r=await sb.rpc('sched_transfer_owner',{p_team:String(tid),p_new:String(d.dataset.rs)});
         if(r.error){ toast(/function|schema cache|does not exist/i.test(String(r.error.message))?'Run transfer_owner.sql in Supabase first.':'Failed: '+r.error.message); return; }
         const t=teams.find(x=>x.id===tid); if(t)t.user_id=d.dataset.rs; myRoles[tid]='edit';
@@ -1737,10 +1737,10 @@ function gate(html){ $('gate').style.display='block'; $('main').style.display='n
       try{ const pr=await sb.from('profiles').select('is_admin,is_owner').eq('id',uid).maybeSingle(); isAdm=!!(pr.data&&(pr.data.is_admin||pr.data.is_owner)); }catch(e){}
       if(qT&&!teams.find(t=>t.id===qT))viaLink=true;
     }
-    if(!session&&!qT){ gate('Please log in to manage your tournament schedule.<br><br><a href="chteo_auth.html">Login / Register</a>'); return; }
+    if(!session&&!qT){ gate('Please log in to manage your tournament schedule.<br><br><a href="/login">Login / Register</a>'); return; }
     if(!session||viaLink){
       const lr=await sb.rpc('sched_link_view',{p_team:qT});
-      if(lr.error||!lr.data){ gate(session?'This schedule is private, or the link is wrong.':'This schedule is private.<br><br>Please <a href="chteo_auth.html">log in</a> if you were given access.'); return; }
+      if(lr.error||!lr.data){ gate(session?'This schedule is private, or the link is wrong.':'This schedule is private.<br><br>Please <a href="/login">log in</a> if you were given access.'); return; }
       LINKONLY=true; teams=[lr.data.team]; entries=lr.data.entries||[]; funds=lr.data.funds||[]; tid=lr.data.team.id;
     }else{
       tid=(qT&&teams.find(t=>t.id===qT))?qT:(teams.length?teams[0].id:null);
