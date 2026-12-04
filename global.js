@@ -1,3 +1,14 @@
+/* Clean URLs: show /wallet instead of /wallet.html and / instead of /index.html */
+(function () {
+  try {
+    var p = window.location.pathname;
+    if (/\.html$/i.test(p)) {
+      var clean = p.replace(/index\.html$/i, "").replace(/\.html$/i, "");
+      history.replaceState(history.state, "", (clean || "/") + window.location.search + window.location.hash);
+    }
+  } catch (e) {}
+})();
+
 /* =========================================================
    CHT ESP ORG — global.js
    Shared across every page. Handles:
@@ -194,7 +205,7 @@
     } catch (e) {}
     getSupabaseClient(function (client) {
       client.auth.signOut().finally(function () {
-        window.location.replace("chteo_auth.html?blocked=1");
+        window.location.replace("/chteo_auth?blocked=1");
       });
     });
   }
@@ -799,7 +810,7 @@
      ========================================================= */
   function goToProfile() {
     var isLoggedIn = localStorage.getItem(AUTH_KEY) === "true";
-    window.location.href = isLoggedIn ? "profile.html" : "chteo_auth.html";
+    window.location.href = isLoggedIn ? "/profile" : "/chteo_auth";
   }
   window.goToProfile = goToProfile;
 
@@ -818,8 +829,10 @@
   var NO_NAV_PAGES = { "chteo_auth.html": true, "tournament-details.html": true };
 
   function currentPageFile() {
-    var path = window.location.pathname.split("/").pop();
-    return (path || "").toLowerCase();
+    // Works for both "/wallet.html" and the clean "/wallet" URL.
+    var path = (window.location.pathname.split("/").pop() || "").toLowerCase();
+    if (path && path.indexOf(".") === -1) path += ".html";
+    return path;
   }
 
   function getSavedProfilePicture() {
@@ -845,15 +858,15 @@
       : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="9.6" r="3"/><path d="M6 18.2c1.1-2.5 3.2-3.8 6-3.8s4.9 1.3 6 3.8"/></svg>';
 
     return (
-      '<a class="' + cls("home") + '" href="index.html">' +
+      '<a class="' + cls("home") + '" href="/">' +
         '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 3 10.5V21h6.2v-6.4h5.6V21H21V10.5L12 3.2Z"/></svg>' +
         '<div class="lbl" data-i18n="nav.home">Home</div></a>' +
-      '<a class="' + cls("mytournaments") + '" href="tournaments.html">' +
+      '<a class="' + cls("mytournaments") + '" href="/tournaments">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M9 11h6M9 15h6"/></svg>' +
         '<div class="lbl" data-i18n="home.myTournaments">My Tournaments</div></a>' +
-      '<a class="' + cls("support") + ' support-item" href="support.html">' +
+      '<a class="' + cls("support") + ' support-item" href="/support">' +
         '<div class="support-fab">\uD83C\uDFA7</div><div class="lbl" data-i18n="nav.support">Support</div></a>' +
-      '<a class="' + cls("wallet") + '" href="wallet.html">' +
+      '<a class="' + cls("wallet") + '" href="/wallet">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8a2 2 0 0 1 2-2h11a1 1 0 0 1 1 1v2"/><path d="M4 8v9a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-7a2 2 0 0 0-2-2H6a2 2 0 0 1-2-2Z"/></svg>' +
         '<div class="lbl" data-i18n="nav.wallet">Wallet</div></a>' +
       '<a class="' + cls("profile") + (savedPicture ? " has-avatar" : "") + '" href="javascript:void(0)" onclick="goToProfile()">' +
