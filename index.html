@@ -677,8 +677,8 @@ html.intro-lock,html.intro-lock body{overflow:hidden !important}
     <div class="coin">৳</div><div class="amt" id="topBalanceAmount">0</div>
   </div>
   <div class="auth-topbar-buttons" id="topAuthButtons" style="display:none">
-    <button type="button" class="auth-btn-login" onclick="location.href='/chteo_auth'">Login</button>
-    <button type="button" class="auth-btn-register" onclick="location.href='/chteo_auth'">Register</button>
+    <button type="button" class="auth-btn-login" onclick="location.href='/login'">Login</button>
+    <button type="button" class="auth-btn-register" onclick="location.href='/login'">Register</button>
   </div>
   <div class="icon-btn" id="menuBtn" style="cursor:pointer">☰</div>
 </div>
@@ -803,7 +803,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden !important}
     window.scrollTo(0, _lockedScrollY);
   }
 
-  function goToAuth(){ window.location.href = '/chteo_auth'; }
+  function goToAuth(){ window.location.href = '/login'; }
 
   function init(){
     var everHadAccount = localStorage.getItem('chteo_ever_logged_in') === 'true';
@@ -1500,7 +1500,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden !important}
 <script>
 function goToProfile(){
   var isLoggedIn = localStorage.getItem('chteo_logged_in') === 'true';
-  window.location.href = isLoggedIn ? '/profile' : '/chteo_auth';
+  window.location.href = isLoggedIn ? '/profile' : '/login';
 }
 function vipModalHideUI(){
   document.getElementById("vipModal").classList.remove("show");

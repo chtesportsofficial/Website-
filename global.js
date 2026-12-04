@@ -205,7 +205,7 @@
     } catch (e) {}
     getSupabaseClient(function (client) {
       client.auth.signOut().finally(function () {
-        window.location.replace("/chteo_auth?blocked=1");
+        window.location.replace("/login?blocked=1");
       });
     });
   }
@@ -810,7 +810,7 @@
      ========================================================= */
   function goToProfile() {
     var isLoggedIn = localStorage.getItem(AUTH_KEY) === "true";
-    window.location.href = isLoggedIn ? "/profile" : "/chteo_auth";
+    window.location.href = isLoggedIn ? "/profile" : "/login";
   }
   window.goToProfile = goToProfile;
 
@@ -826,7 +826,7 @@
     "profile.html": "profile"
   };
   // Pages that intentionally have no bottom nav (full-screen auth flow)
-  var NO_NAV_PAGES = { "chteo_auth.html": true, "tournament-details.html": true };
+  var NO_NAV_PAGES = { "login.html": true, "chteo_auth.html": true, "tournament-details.html": true };
 
   function currentPageFile() {
     // Works for both "/wallet.html" and the clean "/wallet" URL.
