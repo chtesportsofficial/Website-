@@ -1020,6 +1020,8 @@ html.intro-lock,html.intro-lock body{overflow:hidden !important}
 </div>
 <style>
 .play-view[hidden],.home-view[hidden]{display:none}
+/* All-tournaments view: hide the notice bar and the how-to-play video banner */
+body.play-open .notice-ticker,body.play-open .yt-promo{display:none !important}
 .play-back{display:inline-flex;align-items:center;gap:4px;margin:0 0 14px;padding:8px 14px 8px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:700;font-size:12px;font-family:inherit;cursor:pointer}
 .play-back:active{background:var(--surface-2)}
 
@@ -1085,6 +1087,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden !important}
   function show(isPlay,scroll){
     play.hidden=!isPlay;
     home.hidden=isPlay;
+    document.body.classList.toggle('play-open',isPlay);
     if(scroll!==false) window.scrollTo(0,0);
   }
   function openPlay(){
