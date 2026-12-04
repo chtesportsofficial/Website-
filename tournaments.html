@@ -240,7 +240,7 @@
     </div>
     <div class="empty-title" id="emptyTitle">You haven't joined any tournament</div>
     <div class="empty-sub" id="emptySub">Tournaments you register for will show up here, along with your slot and match details.</div>
-    <button class="browse-btn" id="emptyBtn" onclick="window.location.href='index.html'">Browse Tournaments</button>
+    <button class="browse-btn" id="emptyBtn" onclick="window.location.href='/'">Browse Tournaments</button>
   </div>
 
   <div class="filter-empty" id="refreshErrMsg" style="display:none;color:#ff5c4d"></div>
@@ -590,7 +590,7 @@ function renderSlot(slot){
     </div>
     ${cgRow(lobby.cg_link)}
     <div class="t-result-row">
-      <button type="button" class="t-result-btn" ${hasResult?`onclick="location.href='lobby-results.html?id=${encodeURIComponent(lobby.id)}'"`:'disabled'}>${hasResult?esc(t('myt.result.view')):esc(t('myt.result.notPublished'))}</button>
+      <button type="button" class="t-result-btn" ${hasResult?`onclick="location.href='/lobby-results?id=${encodeURIComponent(lobby.id)}'"`:'disabled'}>${hasResult?esc(t('myt.result.view')):esc(t('myt.result.notPublished'))}</button>
       ${(hasResult&&lobby.result_image_url)?`<button type="button" class="t-result-thumb" title="Result screenshot" onclick="event.stopPropagation();openResultImageLightbox('${esc(lobby.result_image_url).replace(/'/g,"&#39;")}')"><img src="${esc(lobby.result_image_url)}" alt="" loading="lazy"></button>`:''}
     </div>
   ` : `
@@ -652,7 +652,7 @@ async function loadTournaments(isRefresh,btnEl){
         session=r?.data?.session||null;
       }catch(e){}
       if(!session){
-        showEmpty(t('myt.empty.loginTitle'),t('myt.empty.loginSub'),t('myt.empty.loginBtn'),'chteo_auth.html');
+        showEmpty(t('myt.empty.loginTitle'),t('myt.empty.loginSub'),t('myt.empty.loginBtn'),'/login');
         return;
       }
       mySession=session;
@@ -672,7 +672,7 @@ async function loadTournaments(isRefresh,btnEl){
         refreshErrMsg.textContent=(error.message||'রিফ্রেশ ব্যর্থ হয়েছে')+(error.hint?' — '+error.hint:'');
         refreshErrMsg.style.display='block';
       }else{
-        showEmpty(t('myt.empty.errorTitle'),(error.message||'Unknown error')+(error.hint?' — '+error.hint:''),t('myt.empty.retryBtn'),'tournaments.html');
+        showEmpty(t('myt.empty.errorTitle'),(error.message||'Unknown error')+(error.hint?' — '+error.hint:''),t('myt.empty.retryBtn'),'/tournaments');
       }
       return;
     }
@@ -682,7 +682,7 @@ async function loadTournaments(isRefresh,btnEl){
         allRows=[];
         applyFilter();
       }else{
-        showEmpty(t('myt.empty.title'),t('myt.empty.sub'),t('myt.empty.browse'),'index.html');
+        showEmpty(t('myt.empty.title'),t('myt.empty.sub'),t('myt.empty.browse'),'/');
       }
       return;
     }
