@@ -613,11 +613,9 @@ function getProfile(){
   catch(e){ return {}; }
 }
 
-// chteo_auth.html lives in the same folder as this page, so this works
-// no matter which domain/subfolder the site is actually hosted on.
+// The login / sign-up page lives at /login on the site root (chtesp.org/login).
 function buildAuthUrl(){
-  const path = window.location.pathname.replace(/[^/]*$/, 'chteo_auth.html');
-  return window.location.origin + path;
+  return window.location.origin + '/login';
 }
 
 function renderReferral(hasSession){
