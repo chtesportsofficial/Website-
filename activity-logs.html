@@ -11,7 +11,7 @@
 </style>
 </head>
 <body><main class="wrap">
-<div class="head"><button class="back-btn" type="button" onclick="window.location.href='admin-panel.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><div><h1>Activity Logs</h1><div class="sub">Complete admin activity history</div></div></div>
+<div class="head"><button class="back-btn" type="button" onclick="window.location.href='/admin-panel'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><div><h1>Activity Logs</h1><div class="sub">Complete admin activity history</div></div></div>
 <section class="panel"><div class="filters"><input id="search" class="input search" placeholder="Search admin, tournament, activity..."><select id="category" class="select"><option value="all">All categories</option><option value="tournament">Tournament</option><option value="homepage">Homepage</option><option value="wallet">Wallet</option><option value="payment">Payment</option><option value="user">User</option><option value="notice">Notice</option><option value="admin">Admin</option><option value="system">System</option></select><select id="period" class="select"><option value="all">All time</option><option value="today">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select><button id="refresh" class="btn primary">Refresh</button></div></section>
 <section class="panel"><div class="summary"><b>All Activity</b><span id="count">0 logs</span></div><div id="logs"><div class="empty">Loading logs...</div></div></section>
 </main>
@@ -117,7 +117,7 @@ function render(){
     const targets=d.highlight_targets || [];
 
     const href=x.admin_id
-      ? `user-details.html?id=${encodeURIComponent(x.admin_id)}`
+      ? `/user-details?id=${encodeURIComponent(x.admin_id)}`
       : '#';
 
     return `<article class="log">
@@ -140,7 +140,7 @@ async function guard(){
   try{
     const {data:{session},error}=await sb.auth.getSession();
     if(error) throw error;
-    if(!session){location.href='chteo_auth.html';return false}
+    if(!session){location.href='/login';return false}
 
     const {data:p,error:pe}=await sb.from('profiles')
       .select('is_admin').eq('id',session.user.id).single();
@@ -148,7 +148,7 @@ async function guard(){
     if(pe) throw pe;
     if(!p?.is_admin){
       alert('Admin access required.');
-      location.href='index.html';
+      location.href='/';
       return false;
     }
     return true;
