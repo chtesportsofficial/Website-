@@ -447,8 +447,7 @@
             <div class="name" id="nameEl">----</div>
             <div class="head-meta">
               <div class="country-pill" id="countryPill" style="display:none;" onclick="openCountryEdit()"><span class="flag-dot"></span><span id="countryPillText"></span><span class="edit-hint">✎</span></div>
-              <span class="sep" id="metaSep" style="display:none;">•</span>
-              <div class="location-inline" id="locationInline" style="display:none;"><span class="loc-dot">⌖</span><span id="locationText">----</span></div>
+              <div class="location-inline" id="locationInline" style="display:none;"><span class="loc-dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span id="locationText">----</span></div>
             </div>
           </div>
         </div>
@@ -837,7 +836,6 @@ function renderTarget(){
 
   const countryPill = document.getElementById('countryPill');
   const locationInline = document.getElementById('locationInline');
-  const metaSep = document.getElementById('metaSep');
   if(p.country){
     document.getElementById('countryPillText').textContent = p.country;
     const flagEl = countryPill.querySelector('.flag-dot');
@@ -849,10 +847,8 @@ function renderTarget(){
   if(p.location){
     document.getElementById('locationText').textContent = p.location;
     locationInline.style.display = 'flex';
-    metaSep.style.display = p.country ? 'inline' : 'none';
   } else {
     locationInline.style.display = 'none';
-    metaSep.style.display = 'none';
   }
 
   // Slogan box, under the avatar/name
