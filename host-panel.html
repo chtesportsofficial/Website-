@@ -361,10 +361,10 @@ function closeConfirm(){$('confirm').classList.remove('open')}
 
 async function auth(){
   const r=await sb.auth.getSession();session=r.data.session;
-  if(!session){location.href='chteo_auth.html';return false}
+  if(!session){location.href='/login';return false}
   const p=await sb.from('profiles').select('is_admin,is_host,full_name,email').eq('id',session.user.id).single();
   if(p.error||(!p.data?.is_admin&&!p.data?.is_host)){
-    alert('Host or Admin access required.');location.href='index.html';return false
+    alert('Host or Admin access required.');location.href='/';return false
   }
   profile=p.data;return true
 }
@@ -664,7 +664,7 @@ async function openRoom(id){
 }
 function refreshRoomLinkRow(){
   if(currentLobby?.guest_token){
-    $('roomLinkText').textContent=siteBase()+'guest-view.html?token='+currentLobby.guest_token;
+    $('roomLinkText').textContent=siteBase()+'guest-view?token='+currentLobby.guest_token;
     $('roomLinkRow').style.display='block';
   }else{
     $('roomLinkRow').style.display='none';
@@ -730,7 +730,7 @@ async function ensureGuestLink(lobbyId){
 }
 function copyLobbyLinkForCurrent(){
   if(!currentLobby?.guest_token)return;
-  const link=siteBase()+'guest-view.html?token='+currentLobby.guest_token;
+  const link=siteBase()+'guest-view?token='+currentLobby.guest_token;
   navigator.clipboard?.writeText(link).then(()=>msg('Link copied — WhatsApp গ্রুপে পেস্ট করে দিন।'));
 }
 

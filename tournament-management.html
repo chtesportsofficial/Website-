@@ -355,8 +355,8 @@ body.focus-mode .t-actions{padding-left:0!important}
 </style>
 <main class="wrap">
   <div class="head"><button class="back-btn" type="button" onclick="history.back()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><div><h1 id="mgmtTitle">Tournament Management</h1><div class="sub" id="mgmtSub">Create, edit and publish Homepage tournaments</div></div></div>
-  <div class="topbar" id="focusBar" style="display:none"><a class="archive-link" href="tournament-management.html">☰ Show all tournaments</a></div>
-  <div class="topbar" id="mainTopbar" style="gap:8px"><a class="archive-link" href="profit-calculator.html">💰 Profit Calculator</a><a class="archive-link" href="archive-tournaments.html">Archived Tournaments</a></div>
+  <div class="topbar" id="focusBar" style="display:none"><a class="archive-link" href="/tournament-management">☰ Show all tournaments</a></div>
+  <div class="topbar" id="mainTopbar" style="gap:8px"><a class="archive-link" href="/profit-calculator">💰 Profit Calculator</a><a class="archive-link" href="/archive-tournaments">Archived Tournaments</a></div>
 
   <section class="panel management-panel homepage-panel collapsed" id="homepagePanel">
     <div class="ph homepage-panel-head"><b>Homepage Sections</b><div class="head-controls"><span class="count" id="scount">0</span><button type="button" class="section-chevron" id="homepageCollapse" aria-label="Expand or collapse Homepage Sections"><span>⌄</span></button></div></div>
@@ -715,10 +715,10 @@ async function logActivity(action, category, targetType=null, targetId=null, tar
 
 async function admin(){
  const {data:{session}}=await sb.auth.getSession();
- if(!session){location.href='chteo_auth.html';return false}
+ if(!session){location.href='/login';return false}
   currentAdminId=session.user.id;
  const {data:p,error}=await sb.from('profiles').select('is_admin,full_name,email').eq('id',session.user.id).single();
- if(error||!p?.is_admin){msg('Admin access required.');location.href='index.html';return false}
+ if(error||!p?.is_admin){msg('Admin access required.');location.href='/';return false}
  currentAdminName=p?.full_name||p?.email||'Admin';
  return true;
 }
@@ -780,7 +780,7 @@ function renderTournaments(){
  applyFocusMode();
  const active=FOCUS_ID?tournaments.filter(t=>t.id===FOCUS_ID):tournaments.filter(t=>t.status!=='archived');
  $('tcount').textContent=active.length;
- if(!active.length){$('tournaments').innerHTML=FOCUS_ID?'<div class="empty">Tournament not found (maybe it was deleted). <a href="tournament-management.html" style="color:#4ade80">Show all tournaments</a></div>':'<div class="empty">No tournaments created yet.</div>';return;}
+ if(!active.length){$('tournaments').innerHTML=FOCUS_ID?'<div class="empty">Tournament not found (maybe it was deleted). <a href="/tournament-management" style="color:#4ade80">Show all tournaments</a></div>':'<div class="empty">No tournaments created yet.</div>';return;}
  const groups=sections.map(s=>({s,items:orderedSectionTournaments(s.id,active.filter(t=>t.section_id===s.id))})).filter(g=>g.items.length);
  const ungrouped=active.filter(t=>!sections.some(s=>s.id===t.section_id));
  if(ungrouped.length)groups.push({s:{id:'__ungrouped',name:'Unassigned'},items:orderedSectionTournaments('__ungrouped',ungrouped)});
