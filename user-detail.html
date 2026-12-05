@@ -18,6 +18,9 @@
     --accent-dark:#2846e0;
     --error:#e5484d;
     --success:#1c7c4d;
+    --card:rgba(255,255,255,0.08);
+    --border:rgba(255,255,255,0.12);
+    --text:#ffffff;
   }
   *{box-sizing:border-box;}
   body{
@@ -74,14 +77,14 @@
     border-bottom:1px solid rgba(255,255,255,0.08);
   }
   .back-btn{
-    width:38px; height:38px; border-radius:10px;
-    background:rgba(255,255,255,0.08);
-    border:none; color:#fff;
+    width:44px; height:44px; border-radius:12px;
+    background:var(--card); border:1px solid var(--border); color:var(--text);
     display:flex; align-items:center; justify-content:center;
     cursor:pointer; flex-shrink:0;
   }
+  .back-btn svg{ width:20px; height:20px; }
   .back-btn:hover{ background:rgba(255,255,255,0.15); }
-  .topbar h1{ color:#fff; font-size:16px; font-weight:800; margin:0; }
+  .topbar h1{ color:var(--text); font-size:19px; font-weight:750; margin:0; }
 
   .content{ max-width:480px; margin:0 auto; padding:22px 18px 54px; }
 
@@ -233,6 +236,13 @@
     cursor:pointer;
   }
   .copy-btn:hover{ background:#d7d9ea; }
+  .edit-btn{
+    width:34px; height:34px; border-radius:9px; flex-shrink:0;
+    background:var(--line); border:none; color:var(--muted);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; font-size:15px; font-family:inherit;
+  }
+  .edit-btn:hover{ background:#d7d9ea; }
 
 
   .other-card{
@@ -584,6 +594,23 @@
   </div>
   <!-- ── end Country Edit Modal ── -->
 
+  <!-- ── Change Email Modal (owner only) ── -->
+  <div id="emailEditOverlay" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(8,12,25,.65);backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:20px;">
+    <div style="width:100%;max-width:360px;background:#fff;border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.3);">
+      <div style="font-size:15px;font-weight:900;color:var(--ink);margin-bottom:4px;">Change Login Email</div>
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:12px;line-height:1.5;">এই user এখন থেকে নতুন email দিয়ে login করবে। পুরনো email দিয়ে আর login করা যাবে না।</div>
+      <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;color:var(--muted);margin-bottom:4px;">Current</div>
+      <div id="emailEditCurrent" style="font-size:13px;font-weight:750;color:var(--ink);margin-bottom:12px;overflow-wrap:anywhere;"></div>
+      <input id="emailEditInput" type="email" inputmode="email" autocomplete="off" autocapitalize="none" placeholder="New email" style="width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid #e4e6f0;background:#f6f7fb;color:var(--ink);font-size:14px;font-family:inherit;box-sizing:border-box;" />
+      <div style="display:flex;gap:8px;margin-top:16px;">
+        <button type="button" onclick="closeEmailEdit()" style="flex:1;padding:11px;border-radius:12px;border:1.5px solid #e4e6f0;background:#fff;color:var(--muted);font-weight:800;font-size:12.5px;cursor:pointer;">Cancel</button>
+        <button type="button" id="emailEditSaveBtn" onclick="saveEmailEdit()" style="flex:1;padding:11px;border-radius:12px;border:none;background:var(--accent);color:#fff;font-weight:800;font-size:12.5px;cursor:pointer;">Save</button>
+      </div>
+      <div id="emailEditMsg" style="font-size:11.5px;font-weight:700;text-align:center;margin-top:10px;min-height:16px;overflow-wrap:anywhere;"></div>
+    </div>
+  </div>
+  <!-- ── end Change Email Modal ── -->
+
   <div class="toast" id="toast"></div>
 
 
@@ -680,6 +707,7 @@ try {
 }
 
 let targetProfile = null;
+let viewerIsOwner = false;
 
 function showGate(name){
   document.getElementById('gate-checking').style.display = name === 'checking' ? 'flex' : 'none';
@@ -756,7 +784,7 @@ async function checkAccess(){
 
   const { data: me, error: meErr } = await supabaseClient
     .from('profiles')
-    .select('is_admin')
+    .select('is_admin,is_owner')
     .eq('id', session.user.id)
     .single();
 
@@ -765,6 +793,7 @@ async function checkAccess(){
     return;
   }
 
+  viewerIsOwner = !!me.is_owner;
   await loadTarget();
 }
 
@@ -877,6 +906,7 @@ function renderTarget(){
         <div class="info-value">${escapeHtml(val)}</div>
       </div>
       ${key === 'user_number' ? `<button class="copy-btn" data-copy="${escapeHtml(val)}" aria-label="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>` : ''}
+      ${key === 'email' && viewerIsOwner ? `<button class="edit-btn" onclick="openEmailEdit()" aria-label="Change login email">✎</button>` : ''}
     </div>
   `).join('');
 
@@ -1362,6 +1392,72 @@ async function adjSubmit(){
   }
 }
 /* ── end Adjust Balance ── */
+
+/* ── Change login email (owner only) ── */
+function openEmailEdit(){
+  if(!viewerIsOwner){ showToast('শুধু Owner login email বদলাতে পারবে।'); return; }
+  document.getElementById('emailEditCurrent').textContent = targetProfile.email || '----';
+  document.getElementById('emailEditInput').value = '';
+  document.getElementById('emailEditMsg').textContent = '';
+  document.getElementById('emailEditOverlay').style.display = 'flex';
+  lockBodyScroll();
+  setTimeout(() => document.getElementById('emailEditInput').focus(), 50);
+}
+function closeEmailEdit(){
+  document.getElementById('emailEditOverlay').style.display = 'none';
+  unlockBodyScroll();
+}
+document.getElementById('emailEditOverlay').addEventListener('click', function(e){
+  if(e.target === this) closeEmailEdit();
+});
+function saveEmailEdit(){
+  const msg = document.getElementById('emailEditMsg');
+  const newEmail = document.getElementById('emailEditInput').value.trim().toLowerCase();
+  msg.style.color = 'var(--error)';
+  msg.textContent = '';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)){ msg.textContent = 'সঠিক email দিন।'; return; }
+  if(newEmail === String(targetProfile.email || '').toLowerCase()){ msg.textContent = 'এটা আগের email-ই।'; return; }
+  askConfirmation(
+    'Change login email?',
+    'এই user-এর login email হবে: ' + newEmail + '। পুরনো email দিয়ে আর login করা যাবে না।',
+    () => doChangeEmail(newEmail),
+    true
+  );
+}
+async function doChangeEmail(newEmail){
+  const msg = document.getElementById('emailEditMsg');
+  const btn = document.getElementById('emailEditSaveBtn');
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if(!session){ msg.style.color = 'var(--error)'; msg.textContent = 'Session expired. Please log in again.'; return; }
+
+  btn.disabled = true;
+  btn.style.opacity = '.65';
+  btn.textContent = 'Saving...';
+  try{
+    const res = await fetch('https://chteo-api.onrender.com/api/admin-change-email.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ access_token: session.access_token, user_id: targetUid, new_email: newEmail })
+    });
+    const data = await res.json();
+    if(data && data.success){
+      targetProfile.email = data.email || newEmail;
+      renderTarget();
+      closeEmailEdit();
+      showToast('Login email changed.');
+    } else {
+      msg.style.color = 'var(--error)';
+      msg.textContent = (data && data.message) || 'Something went wrong.';
+    }
+  }catch(e){
+    msg.style.color = 'var(--error)';
+    msg.textContent = 'Network error: ' + e.message;
+  }
+  btn.disabled = false;
+  btn.style.opacity = '';
+  btn.textContent = 'Save';
+}
+/* ── end Change login email ── */
 
 checkAccess();
 </script>
