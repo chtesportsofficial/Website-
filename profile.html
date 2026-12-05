@@ -857,7 +857,7 @@ if(logoutConfirmBtn){
   }
 
   function init(){
-    // Only ever shown once, right after signup — chteo_auth.html sets this
+    // Only ever shown once, right after signup — login.html sets this
     // flag on successful account creation, and dismiss() (skip, tap, or
     // navigating to Edit Profile) clears it for good.
     if(localStorage.getItem('chteo_just_signed_up') !== 'true') return;

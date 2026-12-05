@@ -685,7 +685,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden !important}
 <script>
 // Not logged in → show Login/Register in the topbar instead of the balance
 // chip (replaces the old first-time "Profile spotlight" popup tour).
-// Both buttons go to chteo_auth.html since login+register live on that one
+// Both buttons go to /login since login+register live on that one
 // page together (same page goToProfile() already sends logged-out users to).
 (function(){
   if(localStorage.getItem('chteo_logged_in') !== 'true'){

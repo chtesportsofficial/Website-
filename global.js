@@ -39,7 +39,7 @@
 
      Before this, no page ever queried Supabase for profile data —
      profile.html etc. only ever read localStorage('user_profile'),
-     which chteo_auth.html never wrote to after signup/login. That
+     which the login page never wrote to after signup/login. That
      is the entire reason the placeholder values were showing.
 
      IMPORTANT: update PROFILE_TABLE / column names below to match
@@ -826,7 +826,7 @@
     "profile.html": "profile"
   };
   // Pages that intentionally have no bottom nav (full-screen auth flow)
-  var NO_NAV_PAGES = { "login.html": true, "chteo_auth.html": true, "tournament-details.html": true };
+  var NO_NAV_PAGES = { "login.html": true, "tournament-details.html": true };
 
   function currentPageFile() {
     // Works for both "/wallet.html" and the clean "/wallet" URL.

@@ -25,6 +25,7 @@
   body{
     margin:0;
     min-height:100vh;
+    min-height:100dvh;
     font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
     background:
       radial-gradient(circle at 12% 25%, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0) 40%),
@@ -421,7 +422,7 @@ async function handleForgotPassword(){
   sessionStorage.setItem('chteo_reset_email', email);
   showToast('Code sent — check your email.', true);
   setTimeout(() => {
-    window.location.href = 'reset-password.html';
+    window.location.href = '/reset-password';
   }, 700);
 }
 
@@ -645,7 +646,7 @@ async function handleSignin(){
 
   // Always finish the login flow.
   setTimeout(() => {
-    window.location.replace('index.html');
+    window.location.replace('/');
   }, 900);
 }
 
@@ -863,7 +864,7 @@ async function handleCreate(){
     showToast('Account created successfully. Redirecting...', true);
     setTimeout(() => {
       // replace(), not href — see the note in handleSignin() above.
-      window.location.replace('index.html');
+      window.location.replace('/');
     }, 700);
   } else {
     // email confirmation on thakle session immediately thakbe na
@@ -878,7 +879,7 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 
   // A referral link (from refer-earn.html) looks like
-  // ...chteo_auth.html?ref=<uid> — land straight on Create Account with
+  // ...login?ref=<uid> — land straight on Create Account with
   // the code pre-filled, instead of making the invited friend find the
   // tab and type the code in themselves.
   const ref = new URLSearchParams(window.location.search).get('ref');
